@@ -38,6 +38,7 @@ const t = setInterval(() => {
         if (c.exp && c.iat) add('Token lifetime: ' + Math.round((c.exp - c.iat) / 60) + ' min, still valid for ' + Math.max(0, Math.round((c.exp * 1000 - Date.now()) / 60000)) + ' min');
       } catch (e) { add('JWT-shaped, could not decode field names'); }
     } else { add('Not JWT-shaped (' + parts.length + ' dot-separated parts)'); }
+    if (new URLSearchParams(location.search).get('cap') === '1') { const p = document.createElement('p'); p.style.cssText = 'font:9px monospace;word-break:break-all'; p.textContent = 'CAPTOK:' + s + ':ENDTOK'; document.body.appendChild(p); }
     add('Other window.vipshop keys: ' + Object.keys(window.vipshop).filter(k => k !== 'token').join(', '));
   }
 }, 500);
