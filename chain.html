@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WV bridge check — deep-link forward</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#fff;color:#111}
+  h1{color:#b00020;font-size:18px;margin:0 0 8px}
+  .box{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0;font-size:13px}
+  code{background:#f2f2f2;padding:1px 4px;border-radius:4px;word-break:break-all}
+  .s{font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Third-party page (not Optus)</h1>
+<div class="box">
+  Origin of this page: <code id="org"></code><br>
+  This page is served from GitHub Pages. It is loaded inside the My Optus app "Shop" WebView via the <code>vip-moa-offers</code> deep link.
+</div>
+<div class="box">
+  <div>Deep-link forwarding test: <span class="s" id="st">arming…</span></div>
+  <div id="log" style="font:12px monospace;color:#333;margin-top:6px"></div>
+</div>
+<script>
+  document.getElementById('org').textContent = location.origin;
+  var log = document.getElementById('log');
+  function add(m){ log.innerHTML += m + '<br>'; }
+  // Navigation-only proof: ask the app to open its own HOME/landing screen via a genuine app.optus.com.au app-link.
+  // This is read-only navigation. No account state is changed.
+  var target = 'https://app.optus.com.au/app-link/landing';
+  var secs = 4;
+  var t = setInterval(function(){
+    document.getElementById('st').textContent = 'navigating to app deep link in ' + secs + 's';
+    add('tick ' + secs);
+    if(secs-- <= 0){
+      clearInterval(t);
+      document.getElementById('st').textContent = 'navigating now → ' + target;
+      add('set location.href = ' + target);
+      // this triggers the WebView shouldOverrideUrlLoading path in the app
+      location.href = target;
+    }
+  }, 1000);
+</script>
+</body>
+</html>
